@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+
 
 interface TechIcon {
   name: string;
@@ -60,18 +60,21 @@ const GRADIENTS = [
 @Component({
   selector: 'app-tech-visual',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `
     <div class="tech-visual" [style.background]="gradient">
       <div class="tech-icons">
-        <div *ngFor="let tech of visibleTechs" class="tech-icon" [title]="tech.name">
-          <i [class]="tech.icon"></i>
-          <span class="tech-name">{{ tech.shortName }}</span>
-        </div>
+        @for (tech of visibleTechs; track tech.name) {
+          <div class="tech-icon" [title]="tech.name">
+            <i [class]="tech.icon"></i>
+            <span class="tech-name">{{ tech.shortName }}</span>
+          </div>
+        }
       </div>
       <span class="tech-label">{{ label }}</span>
     </div>
-  `,
+    `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .tech-visual {
       width: 100%;

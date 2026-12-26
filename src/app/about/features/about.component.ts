@@ -1,13 +1,12 @@
-import { Component, ElementRef, Inject, OnDestroy, OnInit, AfterViewInit, PLATFORM_ID, ViewChild, NgZone } from '@angular/core';
-import { isPlatformBrowser, CommonModule } from '@angular/common';
+import { Component, ElementRef, Inject, OnDestroy, OnInit, AfterViewInit, PLATFORM_ID, ViewChild, NgZone, ChangeDetectionStrategy } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { Subject, Subscription, interval, takeUntil, take, concat, delay, of, tap, repeat, switchMap, EMPTY } from 'rxjs';
-import { ToastModule } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { ProjectsService } from "../data-access/projects.service";
 import { Project } from "../data-access/project.model";
 import { SeoService } from "../../shared/seo.service";
+import { ToastService } from "../../shared/toast.service";
 import { TechVisualComponent } from "../../shared/components/tech-visual.component";
 
 @Component({
@@ -16,12 +15,10 @@ import { TechVisualComponent } from "../../shared/components/tech-visual.compone
     templateUrl: './about.component.html',
     styleUrls: ['./about.component.scss'],
     imports: [
-        CommonModule,
-        RouterModule,
-        ToastModule,
-        TechVisualComponent,
-    ],
-    providers: [MessageService],
+    RouterModule,
+    TechVisualComponent
+],
+    changeDetection: ChangeDetectionStrategy.Eager,
     animations: [
         trigger('fadeIn', [
             transition(':enter', [
@@ -67,7 +64,7 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
         private router: Router,
         @Inject(PLATFORM_ID) private platformId: Object,
         private projectsService: ProjectsService,
-        private messageService: MessageService,
+        private toastService: ToastService,
         private seoService: SeoService,
         private ngZone: NgZone
     ) {
@@ -112,7 +109,7 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
             },
             error: () => {
                 this.isLoading = false;
-                this.messageService.add({
+                this.toastService.add({
                     severity: 'error',
                     summary: 'Erreur',
                     detail: 'Erreur lors du chargement des projets'
@@ -142,7 +139,7 @@ export class AboutComponent implements OnInit, AfterViewInit, OnDestroy {
                 URL.revokeObjectURL(link.href);
             })
             .catch(() => {
-                this.messageService.add({
+                this.toastService.add({
                     severity: 'error',
                     summary: 'Erreur',
                     detail: 'Le fichier n\'est pas disponible. Veuillez réessayer plus tard.'

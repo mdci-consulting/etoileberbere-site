@@ -1,19 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+
 import { ReactiveFormsModule } from '@angular/forms';
-import { ToastModule } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
 import { SeoService } from '../../shared/seo.service';
+import { ToastService } from '../../shared/toast.service';
 
 @Component({
     selector: 'app-contact',
     standalone: true,
     templateUrl: './contact.component.html',
     styleUrls: ['./contact.component.scss'],
-    imports: [CommonModule, ReactiveFormsModule, ToastModule],
-    providers: [MessageService]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ReactiveFormsModule]
 })
 export class ContactComponent implements OnInit {
     contactForm: FormGroup;
@@ -21,7 +20,7 @@ export class ContactComponent implements OnInit {
     constructor(
         private fb: FormBuilder,
         private http: HttpClient,
-        private messageService: MessageService,
+        private toastService: ToastService,
         private seoService: SeoService
     ) {
         this.contactForm = this.fb.group({
@@ -49,7 +48,7 @@ export class ContactComponent implements OnInit {
 
         this.http.post(formspreeEndpoint, formData).subscribe({
             next: () => {
-                this.messageService.add({
+                this.toastService.add({
                     severity: 'success',
                     summary: 'Envoyé',
                     detail: 'Formulaire envoyé avec succès !'
@@ -57,7 +56,7 @@ export class ContactComponent implements OnInit {
                 this.contactForm.reset();
             },
             error: () => {
-                this.messageService.add({
+                this.toastService.add({
                     severity: 'error',
                     summary: 'Erreur',
                     detail: "Une erreur est survenue lors de l'envoi."
