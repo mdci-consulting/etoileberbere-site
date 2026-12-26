@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   styles: [`
     .site-footer {
       text-align: center;
@@ -17,6 +17,7 @@ import { CommonModule } from '@angular/common';
     }
     .footer-accent { color: var(--accent); }
   `],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <footer class="site-footer" role="contentinfo">
       <span class="footer-accent">&copy;</span> {{ currentYear }} - Youssef Massaoudi | Full Stack Consultant Java / Angular

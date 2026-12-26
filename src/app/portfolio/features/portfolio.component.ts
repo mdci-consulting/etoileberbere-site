@@ -1,5 +1,5 @@
-import { Component, OnInit, inject, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, OnInit, inject, Inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { ProjectsService } from "../../about/data-access/projects.service";
 import { Project } from "../../about/data-access/project.model";
@@ -11,7 +11,8 @@ import { TechVisualComponent } from "../../shared/components/tech-visual.compone
     standalone: true,
     templateUrl: './portfolio.component.html',
     styleUrls: ['./portfolio.component.scss'],
-    imports: [CommonModule, TechVisualComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [TechVisualComponent]
 })
 export class PortfolioComponent implements OnInit {
     private readonly projectsService = inject(ProjectsService);
